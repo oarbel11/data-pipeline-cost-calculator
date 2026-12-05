@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://datapipecal.com/</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://datapipecal.com/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://datapipecal.com/compare/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://datapipecal.com/compare/aws-glue-vs-emr-serverless-cost/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/databricks-vs-snowflake-cost/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/spark-cost-comparison-glue-emr-databricks-dataproc-fabric/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/cheapest-data-lake-storage/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/s3-vs-gcs-vs-azure-blob-cost/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/s3-vs-cloudflare-r2-vs-backblaze-b2-vs-wasabi/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/fivetran-vs-airbyte-vs-estuary-pricing/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/cdc-cost-dms-vs-datastream-vs-debezium/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/kinesis-vs-msk-vs-kafka-cost/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/pubsub-vs-kinesis-vs-event-hubs-cost/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/airflow-hosting-cost-mwaa-vs-composer-vs-astronomer-vs-self-hosted/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/dagster-vs-prefect-vs-airflow-pricing/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/serverless-functions-cost-lambda-vs-cloud-run-vs-azure-functions/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/bigquery-vs-redshift-vs-snowflake-vs-databricks-sql-cost/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/athena-vs-bigquery-vs-synapse-serverless-cost-per-tb/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/cheapest-analytics-database-clickhouse-motherduck-tinybird/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/cloud-egress-cost-aws-vs-gcp-vs-azure/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/log-management-cost-cloudwatch-vs-datadog-vs-grafana/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/data-observability-tools-pricing-monte-carlo-soda-elementary/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/data-catalog-pricing-atlan-collibra-alation-openmetadata/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/microsoft-fabric-vs-databricks-vs-synapse-cost/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://datapipecal.com/compare/data-pipeline-cost-1tb-per-day-aws-vs-gcp-vs-azure/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

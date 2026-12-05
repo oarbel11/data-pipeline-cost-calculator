@@ -101,6 +101,7 @@ dialog::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(2px)}
 .ad ins{display:block;width:100%}
 .ad.inline{margin:0;min-height:0}
 details{padding:8px 0;border-top:1px solid var(--line)}details:first-of-type{border-top:0}summary{cursor:pointer;font-size:14px}details .tip{margin:8px 0 4px}
+ul.guides{columns:2;gap:24px;padding-left:18px;margin:0;font-size:14px}ul.guides li{margin:4px 0;break-inside:avoid}@media(max-width:700px){ul.guides{columns:1}}
 .foot-note{font-size:12px;color:var(--mute);margin-top:28px}
 a{color:var(--a)}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
@@ -112,7 +113,7 @@ a{color:var(--a)}
 <main class="wrap">
 <div class="topbar">
   <div><h1>Data Pipeline Cost Calculator</h1><div class="sub">Pick an option per layer, see the monthly bill and where it can be cheaper.</div></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bStack">Stack</button><button class="btn" id="bAdv">Advanced inputs</button><button class="btn" id="bAssume">Assumptions</button></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bStack">Stack</button><button class="btn" id="bShare" title="Copy a link to this exact estimate">Share</button><button class="btn" id="bAdv">Advanced inputs</button><button class="btn" id="bAssume">Assumptions</button></div>
 </div>
 
 <div class="hero">
@@ -141,6 +142,7 @@ a{color:var(--a)}
 
 <div class="ad" data-ad="bottom"></div>
 
+<!--GUIDES--><section class="card" id="guides" style="margin-top:28px"><h2>Cost guides</h2><p class="sub" style="margin:0 0 10px">Side-by-side comparisons at 100 GB, 1 TB and 10 TB a day, generated from this catalog.</p><ul class="guides"><li><a href="/compare/aws-glue-vs-emr-serverless-cost/">AWS Glue vs EMR Serverless vs EMR on EC2 — Spark cost compared</a></li><li><a href="/compare/databricks-vs-snowflake-cost/">Databricks vs Snowflake — what each costs for ETL and for BI</a></li><li><a href="/compare/spark-cost-comparison-glue-emr-databricks-dataproc-fabric/">Managed Spark pricing compared across AWS, GCP and Azure</a></li><li><a href="/compare/cheapest-data-lake-storage/">Cheapest object storage for a data lake — 30 options ranked</a></li><li><a href="/compare/s3-vs-gcs-vs-azure-blob-cost/">S3 vs GCS vs Azure Blob — data lake storage cost by tier</a></li><li><a href="/compare/s3-vs-cloudflare-r2-vs-backblaze-b2-vs-wasabi/">S3 vs R2 vs B2 vs Wasabi — when leaving the hyperscaler pays off</a></li><li><a href="/compare/fivetran-vs-airbyte-vs-estuary-pricing/">Fivetran vs Airbyte vs Estuary vs Hevo vs Stitch — managed ingestion cost</a></li><li><a href="/compare/cdc-cost-dms-vs-datastream-vs-debezium/">CDC cost — DMS vs Datastream vs Debezium vs Estuary vs Snowpipe</a></li><li><a href="/compare/kinesis-vs-msk-vs-kafka-cost/">Kinesis vs MSK vs Kafka vs Confluent — streaming cost at 100 GB to 10 TB a day</a></li><li><a href="/compare/pubsub-vs-kinesis-vs-event-hubs-cost/">Pub/Sub vs Kinesis vs Event Hubs — the native streaming services compared</a></li><li><a href="/compare/airflow-hosting-cost-mwaa-vs-composer-vs-astronomer-vs-self-hosted/">What Airflow costs to run — MWAA vs Composer vs Astronomer vs self-hosted</a></li><li><a href="/compare/dagster-vs-prefect-vs-airflow-pricing/">Dagster vs Prefect vs Airflow vs Kestra vs Mage — orchestrator pricing</a></li><li><a href="/compare/serverless-functions-cost-lambda-vs-cloud-run-vs-azure-functions/">Lambda vs Cloud Run vs Azure Functions — serverless cost for pipeline scripts</a></li><li><a href="/compare/bigquery-vs-redshift-vs-snowflake-vs-databricks-sql-cost/">BigQuery vs Redshift vs Snowflake vs Databricks SQL — BI warehouse cost</a></li><li><a href="/compare/athena-vs-bigquery-vs-synapse-serverless-cost-per-tb/">Pay-per-query engines — Athena vs BigQuery vs Synapse serverless vs DuckDB</a></li><li><a href="/compare/cheapest-analytics-database-clickhouse-motherduck-tinybird/">Real-time analytics databases — ClickHouse, MotherDuck, Tinybird, Firebolt, Druid, Pinot</a></li><li><a href="/compare/cloud-egress-cost-aws-vs-gcp-vs-azure/">Data egress pricing — AWS vs Google Cloud vs Azure (and how to pay nothing)</a></li><li><a href="/compare/log-management-cost-cloudwatch-vs-datadog-vs-grafana/">What pipeline logs cost — CloudWatch vs Datadog vs Grafana vs Elastic vs self-hosted Loki</a></li><li><a href="/compare/data-observability-tools-pricing-monte-carlo-soda-elementary/">Data quality &amp; observability tool pricing — from free to six figures</a></li><li><a href="/compare/data-catalog-pricing-atlan-collibra-alation-openmetadata/">Data catalog &amp; governance pricing — cloud-native, open source and enterprise</a></li><li><a href="/compare/microsoft-fabric-vs-databricks-vs-synapse-cost/">Microsoft Fabric vs Azure Databricks vs Synapse — Spark and warehouse cost on Azure</a></li><li><a href="/compare/data-pipeline-cost-1tb-per-day-aws-vs-gcp-vs-azure/">A full 1 TB/day data pipeline priced on AWS, Google Cloud and Azure</a></li></ul><p class="sub" style="margin:10px 0 0"><a href="/compare/">All guides</a> · <a href="/llms.txt">For AI agents (MCP + JSON catalog)</a></p></section><!--/GUIDES-->
 <section class="card" id="faq" style="margin-top:28px">
   <h2>Frequently asked questions</h2>
   <p class="sub" style="margin:0 0 14px">DataPipeCal is a free data pipeline cost calculator for data engineers: it prices each layer of a pipeline across AWS, GCP, Azure, Snowflake, Databricks and 300+ tools, shows the formula, and suggests cheaper alternatives.</p>
@@ -694,7 +696,7 @@ $('stackGo').onclick = () => {
   const st = { clouds: got('clouds'), platforms: got('platforms') };
   STACK = $('pkAll').checked || (!st.clouds.length && !st.platforms.length) ? null : st; // nothing picked = open to all
   try { localStorage.setItem('stack', STACK ? JSON.stringify(STACK) : 'all'); } catch { }
-  renderLayers(); run(); $('stackDlg').close();
+  renderLayers(); run(); writeHash(); $('stackDlg').close();
 };
 renderLayers();
 
@@ -773,17 +775,42 @@ function assumptions() {
 document.addEventListener('click', e => {
   const d = e.target.closest('[data-details]'); if (d) return details(d.dataset.details);
   const s = e.target.closest('[data-switch]');
-  if (s) { const [c, o] = s.dataset.switch.split(':'); $('c_' + c).value = o; run(); return mode === 'savings' && last.saveMonth > 0.5 ? savings() : dlg.close(); }
-  if (e.target.id === 'applyAll') { last.lines.forEach(l => { if (l.cheaper[0]) $('c_' + l.cat.id).value = l.cheaper[0].o.id; }); run(); return dlg.close(); }
+  if (s) { const [c, o] = s.dataset.switch.split(':'); $('c_' + c).value = o; run(); writeHash(); return mode === 'savings' && last.saveMonth > 0.5 ? savings() : dlg.close(); }
+  if (e.target.id === 'applyAll') { last.lines.forEach(l => { if (l.cheaper[0]) $('c_' + l.cat.id).value = l.cheaper[0].o.id; }); run(); writeHash(); return dlg.close(); }
   if (e.target === dlg || e.target === adv) e.target.close(); // backdrop click
 });
-document.addEventListener('input', e => { if (e.target.matches('[data-f],[id^=c_],#sameCloud')) run(); });
+// Shareable URLs: #tbDay=2&c.compute=emrsls&stack=aws,gcp|snowflake — only non-default values are written.
+const DEFAULTS = Object.fromEntries(FIELDS.flatMap(([, fs]) => fs.map(([id, , def, min]) => [id, Array.isArray(def) ? min : def])));
+function applyHash() {
+  const h = new URLSearchParams(location.hash.slice(1)); if (![...h.keys()].length) return false;
+  for (const [k, v] of h) {
+    if (k === 'stack') { const [cl, pl] = v.split('|'); STACK = { clouds: cl ? cl.split(',') : [], platforms: pl ? pl.split(',') : [] }; renderLayers(); }
+    else if (k === 'sameCloud') $('sameCloud').checked = v === '1';
+    else if (k.startsWith('c.')) { const el = $('c_' + k.slice(2)); if (el && [...el.options].some(o => o.value === v)) el.value = v; }
+    else if ($(k) && k in DEFAULTS) $(k).value = v;
+  }
+  return true;
+}
+function writeHash() {
+  if (!inputs) return;
+  const p = new URLSearchParams();
+  for (const k in DEFAULTS) if (String(inputs[k]) !== String(DEFAULTS[k])) p.set(k, inputs[k]);
+  if (inputs.sameCloud) p.set('sameCloud', '1');
+  for (const c of CATALOG) { const v = $('c_' + c.id).value; if (v !== DEF[c.id]) p.set('c.' + c.id, v); }
+  if (STACK) p.set('stack', STACK.clouds.join(',') + '|' + STACK.platforms.join(','));
+  const q = p.toString(); history.replaceState(null, '', q ? '#' + q : location.pathname);
+}
+let runTimer; // ponytail: debounce keeps INP low — one recompute per burst of typing
+const runSoon = () => { clearTimeout(runTimer); runTimer = setTimeout(() => { run(); writeHash(); }, 80); };
+document.addEventListener('input', e => { if (e.target.matches('[data-f],[id^=c_],#sameCloud')) runSoon(); });
 $('bAdv').onclick = () => adv.showModal();
 $('bAssume').onclick = assumptions;
 $('bSave').onclick = savings;
 $('bStack').onclick = openStack;
+$('bShare').onclick = async () => { writeHash(); try { await navigator.clipboard.writeText(location.href); $('bShare').textContent = 'Link copied'; setTimeout(() => $('bShare').textContent = 'Share', 1500); } catch { prompt('Copy this link', location.href); } };
+const fromLink = applyHash();
 run();
-openStack(); // ask for the tech stack on every visit (previous answer pre-selected)
+if (!fromLink) openStack(); // ask for the tech stack on a fresh visit (previous answer pre-selected); a shared link skips it
 
 // Ads. Fill AD.client + AD.slots from your AdSense account; until then the slots show a sponsor placeholder.
 // ponytail: AdSense only; swap renderAds() for Carbon/EthicalAds when traffic justifies it.
