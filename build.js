@@ -164,7 +164,7 @@ function page(pg) {
 <meta property="og:type" content="article"><meta property="og:site_name" content="DataPipeCal"><meta property="og:title" content="${esc(pg.title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${CSS}</style>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e2b928c6a7f04e2babab98d6d07dcf56"}'></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e2b928c6a7f04e2babab98d6d07dcf56"}'></script><script>try{navigator.sendBeacon('https://mcp.datapipecal.com/hit',JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script>
 </head><body><main>
 <nav><a href="/">Data Pipeline Cost Calculator</a> › <a href="/compare/">Cost guides</a></nav>
 <article>
@@ -190,7 +190,7 @@ fs.mkdirSync(out('compare'), { recursive: true });
 for (const pg of PAGES) { fs.mkdirSync(out('compare/' + pg.slug), { recursive: true }); fs.writeFileSync(out(`compare/${pg.slug}/index.html`), page(pg)); }
 const hub = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data pipeline cost guides: Spark, storage, streaming, warehouse, orchestration compared | DataPipeCal</title>
 <meta name="description" content="${PAGES.length} side-by-side cost comparisons of data pipeline tools — Glue vs EMR, Databricks vs Snowflake, S3 vs R2, Kinesis vs Kafka, Airflow hosting, warehouses, egress, logs — at 100 GB, 1 TB and 10 TB per day."><link rel="canonical" href="${SITE}/compare/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>${CSS}</style>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e2b928c6a7f04e2babab98d6d07dcf56"}'></script></head><body><main>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e2b928c6a7f04e2babab98d6d07dcf56"}'></script><script>try{navigator.sendBeacon('https://mcp.datapipecal.com/hit',JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script></head><body><main>
 <nav><a href="/">Data Pipeline Cost Calculator</a> › Cost guides</nav><h1>Data pipeline cost guides</h1><p class="lead">Side-by-side prices for every layer of a data pipeline at 100 GB, 1 TB and 10 TB a day, generated from the same catalog as the <a href="/">calculator</a>.</p>
 <div class="card"><ul class="guides">${PAGES.map(p => `<li><a href="/compare/${p.slug}/">${esc(p.h1)}</a></li>`).join('')}</ul></div>
 <footer>Prices updated 18 Nov 2026 · <a href="/llms.txt">for AI agents</a></footer></main></body></html>`;

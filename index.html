@@ -829,7 +829,7 @@ function renderAds() {
 renderAds();
 </script>
 <!-- Analytics: Cloudflare Web Analytics (free, cookieless: visits, page views, visit duration, referrers, countries) -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e2b928c6a7f04e2babab98d6d07dcf56"}'></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e2b928c6a7f04e2babab98d6d07dcf56"}'></script><script>try{navigator.sendBeacon('https://mcp.datapipecal.com/hit',JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script>
 <!-- Optional GA4 (engagement time, events): set GA4_ID below, e.g. 'G-XXXXXXX'. Needs a cookie banner for EU visitors. -->
 <script>const GA4_ID = ''; if (GA4_ID) { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID; document.head.appendChild(s); window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', GA4_ID); }</script>
 </body>

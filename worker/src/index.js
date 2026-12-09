@@ -85,10 +85,44 @@ function rpc(msg) {
   } catch (e) { return method === 'tools/call' ? ok({ content: [{ type: 'text', text: 'Error: ' + e.message }], isError: true }) : err(-32602, e.message); }
 }
 
+
+const AI_UA = /GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|PerplexityBot|Perplexity-User|Google-Extended|Gemini|Bytespider|CCBot|meta-externalagent|Applebot-Extended|cohere-ai|DuckAssistBot|YouBot|Amazonbot|MistralAI/i;
+const AI_REF = /chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google|bard\.google|copilot\.microsoft|bing\.com\/chat|you\.com|phind\.com|poe\.com|duckduckgo\.com\/.*ai/i;
+const host = u => { try { return new URL(u).hostname; } catch { return ''; } };
+// kind: page (browser beacon) | mcp (JSON-RPC) | rest (GET api). One row per hit in Analytics Engine.
+function log(env, req, kind, path, ref = '') {
+  if (!env?.AE) return;
+  const ua = req.headers.get('user-agent') || '';
+  const cls = AI_UA.test(ua) ? 'ai-bot' : /bot|crawl|spider|curl|python|node-fetch|axios|Go-http/i.test(ua) ? 'bot' : 'human';
+  const rh = host(ref); const src = AI_REF.test(ref) ? 'ai-referral' : rh ? 'referral' : 'direct';
+  try { env.AE.writeDataPoint({ indexes: [kind], blobs: [kind, path, rh, src, cls, ua.slice(0, 120), req.cf?.country || ''], doubles: [1] }); } catch {}
+}
+async function stats(env) {
+  if (!env.CF_API_TOKEN || !env.CF_ACCOUNT_ID) return json({ error: 'Set secrets CF_API_TOKEN (Account Analytics:Read) and CF_ACCOUNT_ID on the worker to enable /stats' }, 503);
+  const q = async sql => { const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`, { method: 'POST', headers: { Authorization: 'Bearer ' + env.CF_API_TOKEN }, body: sql }); const j = await r.json(); return j.data || j; };
+  const T = 'datapipecal_traffic', W = "timestamp > NOW() - INTERVAL '30' DAY";
+  const [by_kind, ai_referrals, referrers, pages, countries, agents] = await Promise.all([
+    q(`SELECT blob1 AS kind, blob5 AS client, SUM(_sample_interval) AS hits FROM ${T} WHERE ${W} GROUP BY kind, client ORDER BY hits DESC`),
+    q(`SELECT blob3 AS from_host, blob2 AS page, SUM(_sample_interval) AS hits FROM ${T} WHERE ${W} AND blob4 = 'ai-referral' GROUP BY from_host, page ORDER BY hits DESC LIMIT 50`),
+    q(`SELECT blob3 AS from_host, SUM(_sample_interval) AS hits FROM ${T} WHERE ${W} AND blob1 = 'page' AND blob3 != '' GROUP BY from_host ORDER BY hits DESC LIMIT 30`),
+    q(`SELECT blob2 AS page, SUM(_sample_interval) AS hits FROM ${T} WHERE ${W} AND blob1 = 'page' GROUP BY page ORDER BY hits DESC LIMIT 30`),
+    q(`SELECT blob7 AS country, SUM(_sample_interval) AS hits FROM ${T} WHERE ${W} AND blob1 = 'page' GROUP BY country ORDER BY hits DESC LIMIT 20`),
+    q(`SELECT blob2 AS call, blob6 AS user_agent, SUM(_sample_interval) AS hits FROM ${T} WHERE ${W} AND blob1 != 'page' GROUP BY call, user_agent ORDER BY hits DESC LIMIT 50`),
+  ]);
+  return json({ window: 'last 30 days', by_kind, ai_referrals, referrers, pages, countries, agents });
+}
+
 export default {
-  async fetch(req) {
+  async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    if (url.pathname === '/hit') { // browser beacon from datapipecal.com pages: {p: path, r: referrer}
+      let b = {}; try { b = JSON.parse(await req.text()); } catch {}
+      log(env, req, 'page', String(b.p || '').slice(0, 200), String(b.r || '').slice(0, 300));
+      return new Response(null, { status: 204, headers: CORS });
+    }
+    if (url.pathname === '/stats') return stats(env);
+    if (url.pathname.startsWith('/') && ['/mcp', '/estimate', '/options', '/compare'].includes(url.pathname)) log(env, req, url.pathname === '/mcp' ? 'mcp' : 'rest', url.pathname, req.headers.get('referer') || '');
     if (url.pathname === '/mcp') {
       if (req.method === 'GET') return new Response('Streamable HTTP MCP endpoint: POST JSON-RPC here. SSE streams are not offered (stateless server).', { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS' } });
       if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
