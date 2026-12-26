@@ -118,7 +118,7 @@ const PAGES = [
     faq: [['Which cloud is cheapest for a data pipeline?', 'For this batch reference architecture GCP comes out cheapest, mainly because Cloud Composer and Dataproc Serverless are cheaper than MWAA and Glue, and Azure dearest because Datastream-equivalents and Log Analytics ($2.30/GB) are expensive; the ingestion and warehouse choices dominate, so swap them in the calculator for your case.'], ['What dominates the bill?', 'At 1 TB/day: the BI warehouse (8 active hours a day), ingestion if you use a row-priced SaaS, and orchestration\'s fixed environment fee. Storage is small (~$1,000/month for a 46 TB lake) and functions are negligible.']] },
 ];
 
-const CSS = `:root{--bg:#f6f7fb;--card:#fff;--line:#e6e8ef;--ink:#0f172a;--mute:#64748b;--a:#4f46e5;--g:#047857;--g2:#ecfdf5;--amb:#b45309;--amb2:#fef3c7}
+const CSS = `:root{--bg:#f6f7fb;--card:#fff;--line:#e6e8ef;--ink:#0f172a;--mute:#5b6678;--a:#4f46e5;--g:#047857;--g2:#ecfdf5;--amb:#b45309;--amb2:#fef3c7}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:980px;margin:0 auto;padding:24px 20px 64px}nav{font-size:13px;color:var(--mute);margin-bottom:18px}nav a{color:var(--a);text-decoration:none}
 h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}h2{font-size:19px;margin:34px 0 10px}p.lead{font-size:17px;color:#334155}
